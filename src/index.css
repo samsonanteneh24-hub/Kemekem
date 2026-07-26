@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@theme {
+  --color-matte-black: #121212;
+  --color-charcoal: #1E1E1E;
+  --color-gold: #C8A14A;
+  --color-gold-light: #D9B96A;
+  --color-gold-dark: #A8862F;
+  --color-soft-white: #F8F8F8;
+  --color-soft-gray: #A0A0A0;
+  --color-elevated: #2A2A2A;
+
+  /* Habesha (Ethiopian) accents — warm spice, incense, and coffee tones */
+  --color-incision: #E8C36B;
+  --color-berbere: #C8553D;
+  --color-berbere-soft: #D9684E;
+  --color-incision-red: #8E2A2A;
+  --color-tibeb: #1F8A8A;
+  --color-honey-wine: #7A1F2B;
+  --color-bunna: #3A2418;
+  --color-incense: #C9A227;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, serif;
+  --font-ethiopic: "Noto Serif Ethiopic", "Abyssinica SIL", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #121212;
+    /* iOS safe area */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #121212;
+    color: #F8F8F8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* Prevent text size inflation on iOS */
+    -webkit-text-size-adjust: 100%;
+    /* Better momentum scroll on iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Disable tap highlight on iOS/Android */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Larger touch targets on mobile by default */
+  @media (max-width: 640px) {
+    button, a[href] {
+      min-height: 36px;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: #C8A14A;
+    color: #121212;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #121212;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8A14A;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #A8862F 0%, #C8A14A 45%, #D9B96A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-bg-gradient {
+    background: linear-gradient(135deg, #A8862F 0%, #C8A14A 50%, #D9B96A 100%);
+  }
+
+  .glass {
+    background: rgba(30, 30, 30, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(200, 161, 74, 0.12);
+  }
+
+  .glass-strong {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid rgba(200, 161, 74, 0.15);
+  }
+
+  .gold-border {
+    border: 1px solid rgba(200, 161, 74, 0.25);
+  }
+
+  .gold-border-hover:hover {
+    border-color: rgba(200, 161, 74, 0.6);
+  }
+
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C8A14A, transparent);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ---------- Ethiopian-inspired decorative elements ---------- */
+
+  .font-ethiopic {
+    font-family: var(--font-ethiopic);
+  }
+
+  /* Berbere / warm spice gradient (text) */
+  .berbere-gradient {
+    background: linear-gradient(135deg, #8E2A2A 0%, #C8553D 50%, #E8C36B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .berbere-bg-gradient {
+    background: linear-gradient(135deg, #8E2A2A 0%, #C8553D 50%, #E8C36B 100%);
+  }
+
+  /* Bunna (coffee) gradient — deeper, more grounded */
+  .bunna-gradient {
+    background: linear-gradient(135deg, #3A2418 0%, #7A1F2B 50%, #C9A227 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Tibeb (embroidered cross) SVG patterns */
+  .tibeb-pattern {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23C8A14A' stroke-width='1' opacity='0.18'><path d='M40 10 L40 70 M10 40 L70 40 M22 22 L58 58 M58 22 L22 58'/><circle cx='40' cy='40' r='8'/><circle cx='40' cy='40' r='16'/><path d='M40 24 L40 30 M40 50 L40 56 M24 40 L30 40 M50 40 L56 40'/></g></svg>");
+    background-size: 80px 80px;
+  }
+
+  /* Habesha kemis border stripe — diagonal gold + red + green */
+  .kemis-stripe {
+    background: repeating-linear-gradient(
+      135deg,
+      #C8A14A 0,
+      #C8A14A 8px,
+      #8E2A2A 8px,
+      #8E2A2A 16px,
+      #1F8A8A 16px,
+      #1F8A8A 24px
+    );
+  }
+
+  /* Subtle geometric Ethiopian lattice — used as section backgrounds */
+  .habesha-lattice {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23C8A14A' stroke-width='0.6' opacity='0.08'><path d='M30 0 L60 30 L30 60 L0 30 Z'/><path d='M30 12 L48 30 L30 48 L12 30 Z'/><circle cx='30' cy='30' r='3' fill='%23C8A14A' opacity='0.15'/></g></svg>");
+    background-size: 60px 60px;
+  }
+
+  /* Coffee ceremony / incense steam shimmer — animated vertical gradient */
+  .steam {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(200, 161, 74, 0.18) 50%,
+      transparent 100%
+    );
+    background-size: 100% 200%;
+    animation: steam-rise 4s ease-in-out infinite;
+  }
+
+  /* Soft radial glow using honey gold */
+  .glow-honey {
+    background: radial-gradient(
+      circle at center,
+      rgba(232, 195, 107, 0.25) 0%,
+      transparent 70%
+    );
+  }
+
+  .glow-berbere {
+    background: radial-gradient(
+      circle at center,
+      rgba(200, 85, 61, 0.18) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Ethiopian cross / "meskel" decorative divider */
+  .meskel-cross {
+    position: relative;
+  }
+  .meskel-cross::before,
+  .meskel-cross::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(200, 161, 74, 0.45),
+      transparent
+    );
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes steam-rise {
+  0% { background-position: 0% -100%; }
+  100% { background-position: 0% 100%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #C8A14A 0%, #D9B96A 50%, #C8A14A 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
